@@ -6,6 +6,7 @@ import java.util.Scanner;
 public class Main {
     private static final Scanner in = new Scanner(System.in);
     private static final SortStrategy[] ALGORITHMS = { new SelectionSort() };
+    private static final SortStrategy[] ALGORITHMS = { new SelectionSort(), new QuickSort() };
     private static City[] all;
 
     public static void main(String[] args) throws IOException {
@@ -15,11 +16,14 @@ public class Main {
             System.out.println("=== Pengurutan Kota Berdasarkan Negara ===");
             System.out.println("Dataset: " + all.length + " kota");
             System.out.println("1. Urutkan data");
+            System.out.println("2. Jalankan pengujian (6 ukuran data)");
             System.out.println("0. Keluar");
             System.out.print("Pilih: ");
             String choice = in.nextLine().trim();
             if (choice.equals("1")) {
                 runSort();
+            } else if (choice.equals("2")) {
+                Benchmark.run(all);
             } else if (choice.equals("0")) {
                 break;
             } else {
