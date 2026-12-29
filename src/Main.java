@@ -5,7 +5,6 @@ import java.util.Scanner;
 
 public class Main {
     private static final Scanner in = new Scanner(System.in);
-    private static final SortStrategy[] ALGORITHMS = { new SelectionSort() };
     private static final SortStrategy[] ALGORITHMS = { new SelectionSort(), new QuickSort() };
     private static City[] all;
 

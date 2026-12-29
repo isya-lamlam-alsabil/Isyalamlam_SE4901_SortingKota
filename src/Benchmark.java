@@ -1,4 +1,4 @@
-*import java.util.Locale;
+import java.util.Locale;
 import java.util.Random;
 
 public class Benchmark {
@@ -39,12 +39,26 @@ public class Benchmark {
 
     private static void arrangeBest(City[] a, int lo, int hi) {
         if (lo >= hi) return;
-        int mid = (lo + hi) / 2;
+        int mid = pivotIndex(a, lo, hi);
         arrangeBest(a, lo, mid - 1);
         arrangeBest(a, mid + 1, hi);
         City t = a[mid];
         a[mid] = a[hi];
         a[hi] = t;
+    }
+
+    private static int pivotIndex(City[] a, int lo, int hi) {
+        int mid = (lo + hi) / 2;
+        String key = a[mid].country;
+        int end = mid;
+        while (end < hi && a[end + 1].country.equals(key)) end++;
+        int start = mid;
+        while (start > lo && a[start - 1].country.equals(key)) start--;
+        int before = start - 1;
+        if (before < lo) return end;
+        int imbalanceEnd = Math.abs((end - lo) - (hi - end));
+        int imbalanceBefore = Math.abs((before - lo) - (hi - before));
+        return imbalanceEnd <= imbalanceBefore ? end : before;
     }
 
     private static double measure(SortStrategy s, City[] data) {
@@ -79,4 +93,4 @@ public class Benchmark {
             a[j] = t;
         }
     }
-}*
+}
